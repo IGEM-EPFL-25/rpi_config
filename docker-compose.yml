@@ -1,0 +1,20 @@
+services:
+  ros:
+    image: ros:humble-ros-core
+    container_name: ros-humble-core
+    network_mode: host            # share host network (ROS 2 DDS/multicast friendly)
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY}        # works for local X (:0) or SSH X11 (localhost:10.0)
+      - XAUTHORITY=/tmp/.Xauthority
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw     # X11 socket (harmless under SSH X11)
+      - ${HOME}/.Xauthority:/tmp/.Xauthority:ro  # X11 auth cookie for SSH X11 or local
+      - ./ws:/root/ws                        # project-local workspace
+      - ./.ros:/root/.ros                    # persist ROS logs next to compose
+    working_dir: /root/ws
+    command: bash -lc "sleep infinity"       # keep container running for exec
+    restart: unless-stopped

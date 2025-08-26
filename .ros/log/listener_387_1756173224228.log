@@ -1,0 +1,7 @@
+[INFO] [1756173225.248159584] [listener]: I heard: [Hello World: 34]
+[INFO] [1756173226.248133755] [listener]: I heard: [Hello World: 35]
+[INFO] [1756173227.247964074] [listener]: I heard: [Hello World: 36]
+[INFO] [1756173228.247859237] [listener]: I heard: [Hello World: 37]
+[INFO] [1756173229.247845390] [listener]: I heard: [Hello World: 38]
+[INFO] [1756173230.247876439] [listener]: I heard: [Hello World: 39]
+[INFO] [1756173230.626095760] [rclcpp]: signal_handler(signum=2)
