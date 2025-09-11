@@ -1,0 +1,2 @@
+Invoking command in '/root/ws/build/turtlesim': /usr/bin/cmake /root/ws/src/ros_tutorials/turtlesim -DCMAKE_INSTALL_PREFIX=/root/ws/install/turtlesim
+Invoked command in '/root/ws/build/turtlesim' returned '1': /usr/bin/cmake /root/ws/src/ros_tutorials/turtlesim -DCMAKE_INSTALL_PREFIX=/root/ws/install/turtlesim

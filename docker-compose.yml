@@ -1,13 +1,15 @@
 services:
   ros:
-    image: ros:humble-perception
+    image: ros-humble-csi
     container_name: ros-humble
     network_mode: host            # share host network (ROS 2 DDS/multicast friendly)
     ipc: host
     environment:
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
       - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+    privileged: true
     volumes:
+      - /run/udev:/run/udev:ro
       - ./ws:/root/ws                        # project-local workspace
       - ./.ros:/root/.ros                    # persist ROS logs next to compose
     working_dir: /root/ws
